@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    ignore:
+      - dependency-name: "io.github.libxposed:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "androidx.compose.material3:material3"
+        versions: ["[1.6.0-alpha,1.6.0)"]
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "ci(deps)"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "ci(deps)"

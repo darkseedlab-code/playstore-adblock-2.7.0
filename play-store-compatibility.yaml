@@ -1,0 +1,192 @@
+# Play Store releases this module has been exercised against.
+#
+# supported    installed and run: sponsored content gone, organic intact, paired control
+# partial      some sponsored surfaces filtered, others confirmed not
+# unsupported  does not work, no fix shipped
+# untested     never run on a device
+#
+# Only supported means verified, and never by inference from a neighbouring release.
+# This file gates nothing: the module runs on any release and fails open per hook group.
+# An absent release is not necessarily broken.
+
+schema_version: 1
+
+# First public release of each major, to measure how far behind a major this module ran.
+major_releases:
+  "42": 2024-07-22
+  "43": 2024-09-30
+  "44": 2024-12-09
+  "45": 2025-02-17
+  "46": 2025-04-28
+  "47": 2025-07-07
+  "48": 2025-09-15
+  "49": 2025-11-24
+  "50": 2026-02-06
+  "51": 2026-04-13
+  "52": 2026-06-30
+
+releases:
+  - version_name: "41.9.18-31 [0] [PR] 652636737"
+    version_code: 84191830
+    status: unsupported
+    tested_on: 2026-07-29
+    module_version_code: 10200
+    failure: GenericCardUiModel absent
+  - version_name: "42.9.17-31 [0] [PR] 677880302"
+    version_code: 84291730
+    status: unsupported
+    tested_on: 2026-07-29
+    module_version_code: 10200
+    failure: GenericCardUiModel absent
+  - version_name: "43.9.18-31 [0] [PR] 700761362"
+    version_code: 84391830
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "44.9.20-31 [0] [PR] 725719186"
+    version_code: 84492030
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "45.9.19-31 [0] [PR] 749105629"
+    version_code: 84591930
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "46.9.20-31 [0] [PR] 776704244"
+    version_code: 84692030
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: no cache removal observed from an ad-bearing cache
+  - version_name: "47.0.13-31 [0] [PR] 778616651"
+    version_code: 84701330
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "47.6.28-31 [0] [PR] 797877006"
+    version_code: 84762830
+    status: supported
+    tested_on: 2026-08-12
+    module_version_code: 10400
+    notes: no cache removal observed from an ad-bearing cache
+  - version_name: "48.5.23-31 [0] [PR] 820926732"
+    version_code: 84852330
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "49.9.19-31 [0] [PR] 863324324"
+    version_code: 84991930
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: no cache removal observed from an ad-bearing cache
+  - version_name: "49.9.21-23 [0] [PR] 864439599"
+    version_code: 84992100
+    status: untested
+    tested_on: 2026-07-29
+    module_version_code: 10200
+    notes: 32-bit-only upload, no test device can install it
+  - version_name: "50.1.33-29 [0] [PR] 867780628"
+    version_code: 85013320
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "50.1.33-31 [0] [PR] 867780628"
+    version_code: 85013330
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "50.7.37-31 [0] [PR] 912671916"
+    version_code: 85073730
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "51.0.19-31 [0] [PR] 897988648"
+    version_code: 85101930
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10300
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "51.9.18-31 [0] [PR] 931412096"
+    version_code: 85191830
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10200
+  - version_name: "52.2.25-31 [0] [PR] 945188457"
+    version_code: 85222530
+    status: supported
+    tested_on: 2026-07-21
+    module_version_code: 10000
+  - version_name: "52.3.32-31 [0] [PR] 949272982"
+    version_code: 85233230
+    status: supported
+    tested_on: 2026-07-22
+    module_version_code: 10000
+    module_commit: b76e332
+  - version_name: "52.4.41-31 [0] [PR] 953053140"
+    version_code: 85244130
+    status: supported
+    tested_on: 2026-07-29
+    module_version_code: 10200
+  - version_name: "52.4.41-34 [0] [PR] 953053140"
+    version_code: 85244140
+    status: supported
+    tested_on: 2026-07-28
+    module_version_code: 10100
+    module_commit: c0392f1
+  - version_name: "52.5.22-34 [0] [PR] 956697021"
+    version_code: 85252240
+    status: supported
+    tested_on: 2026-08-04
+    module_version_code: 10301
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "52.6.26-34 [0] [PR] 959312099"
+    version_code: 85262640
+    status: supported
+    tested_on: 2026-08-11
+    module_version_code: 10400
+    notes: sponsored subtree roots survived until the reachability gate was removed
+  - version_name: "52.7.34-34 [0] [PR] 964418415"
+    version_code: 85273440
+    status: supported
+    tested_on: 2026-08-16
+    module_version_code: 10400
+    notes: no cache removal observed from an ad-bearing cache
+  - version_name: "52.8.55-34 [0] [PR] 967533532"
+    version_code: 85285540
+    status: supported
+    tested_on: 2026-08-23
+    module_version_code: 10500
+  - version_name: "53.0.27-34 [0] [PR] 973951861"
+    version_code: 85302740
+    status: supported
+    tested_on: 2026-09-10
+    module_version_code: 10500
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "53.3.21-34 [0] [PR] 986224237"
+    version_code: 85332140
+    status: supported
+    tested_on: 2026-10-05
+    module_version_code: 10500
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "53.4.23-34 [0] [PR] 989902904"
+    version_code: 85342340
+    status: supported
+    tested_on: 2026-10-06
+    module_version_code: 10500
+    notes: cache filtering tested from an ad-bearing cache
+  - version_name: "54.4.11-34 [0] [PR] 1025789771"
+    version_code: 85441140
+    status: supported
+    tested_on: 2026-11-27
+    module_version_code: 20100
+    notes: Full and Core removed sponsored storefront, search and app-page listings in paired stock comparisons
