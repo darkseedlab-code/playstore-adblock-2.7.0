@@ -46,7 +46,7 @@ jobs:
           done
 
       - name: Upload 32-bit Zip Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playstore-adblock-32bit
           path: dist/*.apk
