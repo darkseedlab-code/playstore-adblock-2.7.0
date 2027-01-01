@@ -44,10 +44,9 @@ jobs:
               cp "$apk" "dist/$base"
             fi
           done
-          cd dist && zip -r ../playstore-adblock-32bit.zip *.apk
 
       - name: Upload 32-bit Zip Artifact
         uses: actions/upload-artifact@v4
         with:
           name: playstore-adblock-32bit
-          path: playstore-adblock-32bit.zip
+          path: dist/*.apk
