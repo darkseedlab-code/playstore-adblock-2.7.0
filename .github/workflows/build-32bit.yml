@@ -1,0 +1,53 @@
+name: Build 32-bit Module
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+    paths:
+      - '.github/workflows/build-32bit.yml'
+      - 'app/build.gradle.kts'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build 32-bit Release APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace
+
+      - name: Sign unsigned APKs (if any) & Zip
+        run: |
+          mkdir -p dist
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          keytool -genkey -v -keystore release.jks -alias key0 -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android -keypass android -dname "CN=Build,O=Local,C=IN"
+
+          for apk in $(find app/build/outputs/apk -name "*.apk"); do
+            base=$(basename "$apk")
+            if [[ "$base" == *unsigned* ]]; then
+              out="dist/${base%-unsigned.apk}-signed.apk"
+              "$APKSIGNER" sign --ks release.jks --ks-pass pass:android --key-pass pass:android --out "$out" "$apk"
+            else
+              cp "$apk" "dist/$base"
+            fi
+          done
+          cd dist && zip -r ../playstore-adblock-32bit.zip *.apk
+
+      - name: Upload 32-bit Zip Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: playstore-adblock-32bit
+          path: playstore-adblock-32bit.zip
